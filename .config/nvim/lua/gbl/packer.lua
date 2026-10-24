@@ -9,7 +9,7 @@ return require('packer').startup(function(use)
     use 'wbthomason/packer.nvim'
 
     use {
-        'nvim-telescope/telescope.nvim', tag = '0.1.5',
+        'nvim-telescope/telescope.nvim', tag = '*',
         -- or                            , branch = '0.1.x',
         requires = { { 'nvim-lua/plenary.nvim' } }
     }
@@ -83,7 +83,7 @@ use {
     })
 
 
-    use({ "nvim-treesitter/nvim-treesitter", run = ":TSUpdate" })
+    use({"nvim-treesitter/nvim-treesitter", tag="*"})
     use("nvim-treesitter/playground")
     use({
       "theprimeagen/harpoon",
@@ -116,6 +116,18 @@ use {
 --        }
 --    }
 
-    use("neovim/nvim-lspconfig")
+    use{
+      "neovim/nvim-lspconfig",
+      tag="*"
+    }
+
+    use 'hrsh7th/nvim-cmp'
+    use 'hrsh7th/cmp-nvim-lsp'
+    use 'hrsh7th/cmp-buffer'
+    use 'hrsh7th/cmp-path'
+
+    use 'L3MON4D3/LuaSnip'
+    use 'saadparwaiz1/cmp_luasnip'
+    use 'rafamadriz/friendly-snippets'
     --use("folke/zen-mode.nvim")
 end)

@@ -240,6 +240,8 @@ config.set('content.notifications.enabled', True, 'https://www.betmomo.com')
 #   - ask
 config.set('content.notifications.enabled', True, 'https://www.facebook.com')
 
+config.set('content.notifications.enabled', True, 'https://mail.proton.me/u/1/inbox')
+
 # Allow websites to register protocol handlers via
 # `navigator.registerProtocolHandler`.
 # Type: BoolAsk
@@ -265,7 +267,7 @@ c.downloads.position = 'bottom'
 # Valid values:
 #   - default: Use the default file selector.
 #   - external: Use an external command.
-c.fileselect.handler = 'external'
+# c.fileselect.handler = 'external'
 
 # Command (and arguments) to use for selecting a single file in forms.
 # The command should write the selected file path to the specified file
@@ -282,7 +284,7 @@ c.fileselect.handler = 'external'
 # contained in any argument, the   standard output of the command is
 # read instead.
 # Type: ShellCommand
-c.fileselect.multiple_files.command = ['emacsclient', '-e', '(progn (setq qute-filename "{}")  (dired "~/"))']
+# c.fileselect.multiple_files.command = ['emacsclient', '-e', '(progn (setq qute-filename "{}")  (dired "~/"))']
 
 # Command (and arguments) to use for selecting a single folder in forms.
 # The command should write the selected folder path to the specified
@@ -290,8 +292,8 @@ c.fileselect.multiple_files.command = ['emacsclient', '-e', '(progn (setq qute-f
 # Filename of the file to be written to. If not contained in any
 # argument, the   standard output of the command is read instead.
 # Type: ShellCommand
-c.fileselect.folder.command = ['emacsclient', '-e', '(progn (setq qute-filename "{}")  (dired "~/"))']
-
+# c.fileselect.folder.command = ['emacsclient', '-e', '(progn (setq qute-filename "{}")  (dired "~/"))']
+TERMINAL = "alacritty -e"
 # CSS border value for hints.
 # Type: String
 c.hints.border = '1px solid #282a36'
@@ -717,7 +719,6 @@ config.bind('sm', 'set-mark')
 config.bind('<Ctrl+j>', 'completion-item-focus next', mode='command')
 config.bind('<Ctrl+k>', 'completion-item-focus prev', mode='command')
 # Assuming you use alacritty
-TERMINAL = "alacritty -e"
 
 config.bind('zn', f'spawn {TERMINAL} sh -c "$HOME/.dotfiles/.local/scripts/z qutebrowser \\"{{url}}\\""' )
 

@@ -49,8 +49,8 @@ local function save_profiles(threshold)
 end
 
 time([[Luarocks path setup]], true)
-local package_path_str = "/home/gbl13/.cache/nvim/packer_hererocks/2.1.1765228720/share/lua/5.1/?.lua;/home/gbl13/.cache/nvim/packer_hererocks/2.1.1765228720/share/lua/5.1/?/init.lua;/home/gbl13/.cache/nvim/packer_hererocks/2.1.1765228720/lib/luarocks/rocks-5.1/?.lua;/home/gbl13/.cache/nvim/packer_hererocks/2.1.1765228720/lib/luarocks/rocks-5.1/?/init.lua"
-local install_cpath_pattern = "/home/gbl13/.cache/nvim/packer_hererocks/2.1.1765228720/lib/lua/5.1/?.so"
+local package_path_str = "/home/gbl13/.cache/nvim/packer_hererocks/2.1.1783773675/share/lua/5.1/?.lua;/home/gbl13/.cache/nvim/packer_hererocks/2.1.1783773675/share/lua/5.1/?/init.lua;/home/gbl13/.cache/nvim/packer_hererocks/2.1.1783773675/lib/luarocks/rocks-5.1/?.lua;/home/gbl13/.cache/nvim/packer_hererocks/2.1.1783773675/lib/luarocks/rocks-5.1/?/init.lua"
+local install_cpath_pattern = "/home/gbl13/.cache/nvim/packer_hererocks/2.1.1783773675/lib/lua/5.1/?.so"
 if not string.find(package.path, package_path_str, 1, true) then
   package.path = package.path .. ';' .. package_path_str
 end
@@ -74,6 +74,31 @@ end
 time([[try_loadstring definition]], false)
 time([[Defining packer_plugins]], true)
 _G.packer_plugins = {
+  LuaSnip = {
+    loaded = true,
+    path = "/home/gbl13/.local/share/nvim/site/pack/packer/start/LuaSnip",
+    url = "https://github.com/L3MON4D3/LuaSnip"
+  },
+  ["cmp-buffer"] = {
+    loaded = true,
+    path = "/home/gbl13/.local/share/nvim/site/pack/packer/start/cmp-buffer",
+    url = "https://github.com/hrsh7th/cmp-buffer"
+  },
+  ["cmp-nvim-lsp"] = {
+    loaded = true,
+    path = "/home/gbl13/.local/share/nvim/site/pack/packer/start/cmp-nvim-lsp",
+    url = "https://github.com/hrsh7th/cmp-nvim-lsp"
+  },
+  ["cmp-path"] = {
+    loaded = true,
+    path = "/home/gbl13/.local/share/nvim/site/pack/packer/start/cmp-path",
+    url = "https://github.com/hrsh7th/cmp-path"
+  },
+  cmp_luasnip = {
+    loaded = true,
+    path = "/home/gbl13/.local/share/nvim/site/pack/packer/start/cmp_luasnip",
+    url = "https://github.com/saadparwaiz1/cmp_luasnip"
+  },
   ["dressing.nvim"] = {
     loaded = true,
     path = "/home/gbl13/.local/share/nvim/site/pack/packer/start/dressing.nvim",
@@ -83,6 +108,11 @@ _G.packer_plugins = {
     loaded = true,
     path = "/home/gbl13/.local/share/nvim/site/pack/packer/start/flutter-tools.nvim",
     url = "https://github.com/nvim-flutter/flutter-tools.nvim"
+  },
+  ["friendly-snippets"] = {
+    loaded = true,
+    path = "/home/gbl13/.local/share/nvim/site/pack/packer/start/friendly-snippets",
+    url = "https://github.com/rafamadriz/friendly-snippets"
   },
   ["gruvbox.nvim"] = {
     loaded = true,
@@ -130,6 +160,11 @@ _G.packer_plugins = {
     only_cond = false,
     path = "/home/gbl13/.local/share/nvim/site/pack/packer/opt/nvim-autopairs",
     url = "https://github.com/windwp/nvim-autopairs"
+  },
+  ["nvim-cmp"] = {
+    loaded = true,
+    path = "/home/gbl13/.local/share/nvim/site/pack/packer/start/nvim-cmp",
+    url = "https://github.com/hrsh7th/nvim-cmp"
   },
   ["nvim-lspconfig"] = {
     loaded = true,
@@ -223,13 +258,6 @@ time([[Config for nvim-surround]], false)
 
 -- Command lazy-loads
 time([[Defining lazy-load commands]], true)
-pcall(vim.api.nvim_create_user_command, 'Laravel', function(cmdargs)
-          require('packer.load')({'laravel.nvim'}, { cmd = 'Laravel', l1 = cmdargs.line1, l2 = cmdargs.line2, bang = cmdargs.bang, args = cmdargs.args, mods = cmdargs.mods }, _G.packer_plugins)
-        end,
-        {nargs = '*', range = true, bang = true, complete = function()
-          require('packer.load')({'laravel.nvim'}, {}, _G.packer_plugins)
-          return vim.fn.getcompletion('Laravel ', 'cmdline')
-      end})
 pcall(vim.api.nvim_create_user_command, 'Sail', function(cmdargs)
           require('packer.load')({'laravel.nvim'}, { cmd = 'Sail', l1 = cmdargs.line1, l2 = cmdargs.line2, bang = cmdargs.bang, args = cmdargs.args, mods = cmdargs.mods }, _G.packer_plugins)
         end,
@@ -264,6 +292,13 @@ pcall(vim.api.nvim_create_user_command, 'Yarn', function(cmdargs)
         {nargs = '*', range = true, bang = true, complete = function()
           require('packer.load')({'laravel.nvim'}, {}, _G.packer_plugins)
           return vim.fn.getcompletion('Yarn ', 'cmdline')
+      end})
+pcall(vim.api.nvim_create_user_command, 'Laravel', function(cmdargs)
+          require('packer.load')({'laravel.nvim'}, { cmd = 'Laravel', l1 = cmdargs.line1, l2 = cmdargs.line2, bang = cmdargs.bang, args = cmdargs.args, mods = cmdargs.mods }, _G.packer_plugins)
+        end,
+        {nargs = '*', range = true, bang = true, complete = function()
+          require('packer.load')({'laravel.nvim'}, {}, _G.packer_plugins)
+          return vim.fn.getcompletion('Laravel ', 'cmdline')
       end})
 time([[Defining lazy-load commands]], false)
 

@@ -26,10 +26,11 @@ bindsym $mod+l focus right
 
 #Assign application to a specific workspace
 assign [class="qutebrowser"] number $ws2
-assign [class="firefox"] number $ws2
+assign [class="firefox"] number $ws9
 assign [class="Google-chrome"] number $ws9
 assign [class="EpubReader"] number $ws5
 assign [class="hakuneko-desktop"] number $ws5
+assign [class="netflix"] number $ws5
 assign [class="PlayOnLinux"] number $ws5
 assign [class="ktouch"] number $ws5
 assign [class="vlc"] number $ws5
@@ -43,6 +44,7 @@ assign [class="Houdoku"] number $ws5
 assign [class="Mangayomi"] number $ws5
 assign [class="Inscape"] number $ws7
 assign [class="Gimp"] number $ws7
+assign [class="figma-linux"] number $ws7
 assign [class="teamlogger"] number $ws3
 
 
@@ -57,6 +59,8 @@ bindsym $mod+Shift+n exec --no-startup-id alacritty -t Zettel -e $HOME/.dotfiles
 bindsym $mod+Shift+t exec --no-startup-id alacritty -t TODO -e $HOME/.dotfiles/.local/scripts/todo
 bindsym $mod+Shift+o exec --no-startup-id alacritty -t Zettel -e nvim $HOME/.dotfiles/.local/notes/
 
+bindsym Print exec --no-startup-id coreshot -f
+
 # Start apps
 bindsym $mod+b exec firefox
 bindsym $mod+g exec google-chrome-stable
@@ -66,6 +70,7 @@ bindsym $mod+t exec telegram-desktop
 bindsym $mod+c exec discord
 bindsym $mod+m exec vlc
 bindsym $mod+\ exec pavucontrol
+
 
 # Move focused window
 bindsym $mod+Shift+h move left
@@ -149,6 +154,6 @@ exec_always --no-startup-id nm-applet &
 exec_always --no-startup-id picom --no-fading-openclose &
 exec_always --no-startup-id setxkbmap -layout 'us,fr' -variant ',' -option 'grp:shifts_toggle,ctrl:swapcaps'
 exec_always --no-startup-id xinput set-prop "SynPS/2 Synaptics TouchPad" "libinput Tapping Enabled" 1
-exec_always --no-startup-id feh --bg-scale ~/.dotfiles/bg/wallpaperflare.com_wallpaper.jpg
+exec_always --no-startup-id feh --bg-scale ~/.dotfiles/bg/1185741.jpg
 exec_always --no-startup-id qutebrowser
 exec_always --no-startup-id alacritty

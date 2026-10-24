@@ -22,14 +22,14 @@ autocmd({ "bufread", "bufnewfile", "bufwritepre" }, {
   end
 })
 
-autocmd(
-  { "bufread", "bufnewfile", "bufwritepre" }, {
-  pattern = { "*.php" },
-  callback = function()
-    vim.opt.makeprg = "php src/index.php"
-    vim.lsp.buf.format()
-  end
-})
+--autocmd(
+--  { "bufread", "bufnewfile", "bufwritepre" }, {
+--  pattern = { "*.php" },
+--  callback = function()
+--    vim.opt.makeprg = "php src/index.php"
+--    vim.lsp.buf.format()
+--  end
+--})
 
 autocmd({ "bufread", "bufnewfile", "bufwritepre" }, {
   pattern = { "*.ts" },

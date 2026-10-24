@@ -1,15 +1,18 @@
 -- Diagnostics
+
 vim.diagnostic.config({
     severity_sort = true,
     virtual_text = false,
+
     underline = {
         severity = vim.diagnostic.severity.ERROR,
     },
-    float = {
 
+    float = {
         border = "rounded",
         source = "if_many",
     },
+
     signs = {
         text = {
             [vim.diagnostic.severity.ERROR] = "E",
@@ -20,7 +23,62 @@ vim.diagnostic.config({
     },
 })
 
+
+-- Completion
+
+local cmp = require("cmp")
+local luasnip = require("luasnip")
+
+require("luasnip.loaders.from_vscode").lazy_load()
+
+cmp.setup({
+    snippet = {
+        expand = function(args)
+            luasnip.lsp_expand(args.body)
+        end,
+    },
+
+    mapping = cmp.mapping.preset.insert({
+        ["<C-Space>"] = cmp.mapping.complete(),
+        ["<C-y>"] = cmp.mapping.confirm({ select = true }),
+
+        ["<C-n>"] = cmp.mapping(function(fallback)
+            if cmp.visible() then
+                cmp.select_next_item()
+            elseif luasnip.expand_or_jumpable() then
+                luasnip.expand_or_jump()
+            else
+                fallback()
+            end
+        end, { "i", "s" }),
+
+        ["<C-p>"] = cmp.mapping(function(fallback)
+            if cmp.visible() then
+                cmp.select_prev_item()
+            elseif luasnip.jumpable(-1) then
+                luasnip.jump(-1)
+            else
+                fallback()
+            end
+        end, { "i", "s" }),
+    }),
+
+    sources = cmp.config.sources({
+        { name = "nvim_lsp" },
+        { name = "luasnip" },
+        { name = "path" },
+        { name = "buffer" },
+    }),
+})
+
+
+-- LSP capabilities
+
+ local capabilities = require("cmp_nvim_lsp").default_capabilities()
+
+
 -- LSP Keymaps
+
 vim.api.nvim_create_autocmd("LspAttach", {
     group = vim.api.nvim_create_augroup("lsp-attach", { clear = true }),
 
@@ -45,11 +103,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
         map("<leader>rn", vim.lsp.buf.rename, "Rename")
         map("<leader>ws", vim.lsp.buf.workspace_symbol, "Workspace Symbol")
 
-        map("<leader>f", function()
+        map("<leader>F", function()
             vim.lsp.buf.format({ async = true })
         end, "Format")
 
         map("<leader>vd", vim.diagnostic.open_float, "Line Diagnostics")
+
         map("[d", function()
             vim.diagnostic.jump({ count = -1, float = true })
         end, "Previous Diagnostic")
@@ -60,19 +119,22 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end,
 })
 
----------------------------------------------------------------------
+
 -- LSP Servers
----------------------------------------------------------------------
 
 vim.lsp.config("lua_ls", {
+    capabilities = capabilities,
+
     settings = {
         Lua = {
             diagnostics = {
                 globals = { "vim" },
             },
+
             workspace = {
                 checkThirdParty = false,
             },
+
             completion = {
                 callSnippet = "Replace",
             },
@@ -80,18 +142,53 @@ vim.lsp.config("lua_ls", {
     },
 })
 
-vim.lsp.config("clangd", {})
-vim.lsp.config("gopls", {})
---vim.lsp.config("zls", {})
-vim.lsp.config("html", {})
-vim.lsp.config("cssls", {})
-vim.lsp.config("ts_ls", {})
-vim.lsp.config("intelephense", {})
-vim.lsp.config("ltex", {})
-vim.lsp.config("ols", {})
-vim.lsp.config("dartls", {})
+vim.lsp.config("clangd", {
+    capabilities = capabilities,
+})
+
+vim.lsp.config("gopls", {
+    capabilities = capabilities,
+})
+
+vim.lsp.config("html", {
+    capabilities = capabilities,
+    --
+    filetypes = {
+      "html",
+    }
+})
+
+vim.lsp.config("cssls", {
+    capabilities = capabilities,
+})
+
+vim.lsp.config("ts_ls", {
+    capabilities = capabilities,
+})
+
+vim.lsp.config("intelephense", {
+    capabilities = capabilities,
+
+})
+
+vim.lsp.config("ltex", {
+    capabilities = capabilities,
+})
+
+vim.lsp.config("ols", {
+    capabilities = capabilities,
+})
+
+vim.lsp.config("dartls", {
+    capabilities = capabilities,
+})
 
 vim.lsp.config("emmet_ls", {
+    capabilities = capabilities,
+    --
+    --
+
+    cmd = { "emmet-language-server", "--stdio"},
     filetypes = {
         "blade",
         "html",
@@ -99,19 +196,25 @@ vim.lsp.config("emmet_ls", {
         "javascriptreact",
         "typescriptreact",
         "vue",
+        "php",
+        "astro",
+        "css",
+        "eruby",
+        "htmldjango",
+        "less",
+        "sass",
+        "scss",
+        "svelte",
     },
 })
 
 
----------------------------------------------------------------------
 -- Enable servers
----------------------------------------------------------------------
 
 vim.lsp.enable({
     "lua_ls",
     "clangd",
     "gopls",
-    --"zls",
     "html",
     "cssls",
     "ts_ls",
