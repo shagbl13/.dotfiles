@@ -49,6 +49,7 @@ alias mpva='mpv --no-audio-display'
 PS1='[\u@\h \W]\$ '
 
 export PATH=$HOME/.local/bin:$HOME/.local/scripts:$HOME/.symfony5/bin:$HOME/mobile_dev/flutter/bin/:$HOME/.local/npm/bin:$PATH:$HOME/go/bin/
+export PATH="$HOME/.config/composer/vendor/bin:$PATH"
 export CDPATH=:$HOME:$HOME/.dotfiles:$HOME/repos:$HOME/repos/personal/:$HOME/.dotfiles/.config:$HOME/Documents/:$HOME/Documents/books/:$CDPATH
 export PGDATA=/var/lib/postgres/data
 export PGUSER=gbl13

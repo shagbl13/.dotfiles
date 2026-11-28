@@ -168,13 +168,6 @@ vim.lsp.config("ts_ls", {
 
 vim.lsp.config("intelephense", {
     capabilities = capabilities,
-
-    cmd = { "intelephense", "--stdio"},
-    filetypes = {
-        "blade",
-        "php",
-    },
-
 })
 
 vim.lsp.config("ltex", {
@@ -188,6 +181,27 @@ vim.lsp.config("ols", {
 vim.lsp.config("dartls", {
     capabilities = capabilities,
 })
+--
+-- Laravel LSP
+vim.lsp.config("laravel_lsp", {
+    capabilities = capabilities,
+
+    cmd = { "laravel-lsp" },
+
+    filetypes = {
+        "php",
+        "blade",
+    },
+
+    root_dir = function(bufnr, on_dir)
+        local root = vim.fs.root(bufnr, "artisan")
+
+        if root then
+            on_dir(root)
+        end
+    end,
+})
+
 
 vim.lsp.config("emmet_ls", {
     capabilities = capabilities,
@@ -225,6 +239,7 @@ vim.lsp.enable({
     "cssls",
     "ts_ls",
     "intelephense",
+    "laravel_lsp",
     "ltex",
     "ols",
     "dartls",
