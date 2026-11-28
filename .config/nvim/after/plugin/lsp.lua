@@ -169,6 +169,12 @@ vim.lsp.config("ts_ls", {
 vim.lsp.config("intelephense", {
     capabilities = capabilities,
 
+    cmd = { "intelephense", "--stdio"},
+    filetypes = {
+        "blade",
+        "php",
+    },
+
 })
 
 vim.lsp.config("ltex", {

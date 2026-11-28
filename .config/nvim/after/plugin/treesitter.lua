@@ -1,6 +1,6 @@
  require'nvim-treesitter.configs'.setup {
    -- a list of parser names, or "all"
-   ensure_installed = {"html", "css", "go", "php", "c", "javascript", "typescript","lua"},
+   ensure_installed = {"html", "css", "go", "php", "c", "javascript", "typescript","lua", "blade"},
 
    -- install parsers synchronously (only applied to `ensure_installed`)
    sync_install = false,
@@ -21,12 +21,12 @@
    },
  }
 
- -- local parser_config = require "nvim-treesitter.parsers".get_parser_configs()
- -- parser_config.blade = {
- --   install_info = {
- --     url = "https://github.com/emranmr/tree-sitter-blade",
- --     files = {"src/parser.c"},
- --     branch = "main",
- --   },
- --   filetype = "blade"
- -- }
+local parser_config = require "nvim-treesitter.parsers".get_parser_configs()
+parser_config.blade = {
+  install_info = {
+    url = "https://github.com/emranmr/tree-sitter-blade",
+    files = {"src/parser.c"},
+    branch = "main",
+  },
+  filetype = "blade"
+}
